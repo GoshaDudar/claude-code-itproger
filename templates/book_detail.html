@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — BookShelf{% endblock %}
+{% block content %}
+
+<a href="/" class="back-link">&larr; Ко всем книгам</a>
+
+<section class="detail">
+    <div class="detail-cover">
+        {% if book.cover_url %}
+            <img src="{{ book.cover_url }}" alt="{{ book.title }}">
+        {% else %}
+            <div class="cover-placeholder cover-placeholder-lg">{{ book.title[0]|upper }}</div>
+        {% endif %}
+    </div>
+    <div class="detail-body">
+        <div class="detail-meta">
+            {% if book.genre %}<span class="tag">{{ book.genre }}</span>{% endif %}
+            {% if book.year %}<span class="tag tag-muted">{{ book.year }}</span>{% endif %}
+            {% if book.rating %}<span class="badge badge-inline">★ {{ "%.1f"|format(book.rating) }}</span>{% endif %}
+        </div>
+        <h1>{{ book.title }}</h1>
+        <p class="detail-author">{{ book.author }}</p>
+        {% if book.owner %}
+        <p class="detail-owner">Добавил: {{ book.owner.email }}</p>
+        {% endif %}
+        <p class="detail-description">{{ book.description or "Описание пока не добавлено." }}</p>
+
+        <div class="detail-actions">
+            <a href="/book/{{ book.id }}/edit" class="btn btn-secondary">Редактировать</a>
+            <form action="/book/{{ book.id }}/delete" method="post" onsubmit="return confirm('Удалить книгу «{{ book.title }}»?');">
+                <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

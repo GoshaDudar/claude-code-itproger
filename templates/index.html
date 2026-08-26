@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}BookShelf — все книги{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <h1>Ваша книжная полка</h1>
+    <p>Собирайте, читайте и редактируйте карточки книг в одном месте.</p>
+</section>
+
+{% if books %}
+<div class="grid">
+    {% for book in books %}
+    <a href="/book/{{ book.id }}" class="card">
+        <div class="card-cover">
+            {% if book.cover_url %}
+                <img src="{{ book.cover_url }}" alt="{{ book.title }}">
+            {% else %}
+                <div class="cover-placeholder">{{ book.title[0]|upper }}</div>
+            {% endif %}
+            {% if book.rating %}
+            <span class="badge">★ {{ "%.1f"|format(book.rating) }}</span>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <h3>{{ book.title }}</h3>
+            <p class="card-author">{{ book.author }}</p>
+            <div class="card-meta">
+                {% if book.genre %}<span class="tag">{{ book.genre }}</span>{% endif %}
+                {% if book.year %}<span class="tag tag-muted">{{ book.year }}</span>{% endif %}
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>Пока нет ни одной книги.</p>
+    {% if user %}
+    <a href="/book/new" class="btn btn-primary">Добавить первую книгу</a>
+    {% else %}
+    <a href="/login" class="btn btn-primary">Войти, чтобы добавить книгу</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

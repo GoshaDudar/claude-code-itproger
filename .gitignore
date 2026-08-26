@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+books.db
+.DS_Store
+.playwright-mcp/

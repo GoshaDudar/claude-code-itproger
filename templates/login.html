@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Вход — BookShelf{% endblock %}
+{% block content %}
+
+<a href="/" class="back-link">&larr; Назад</a>
+
+<section class="form-card">
+    <h1>Вход</h1>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/login" method="post">
+        <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ email }}" required>
+        </div>
+
+        <div class="form-row">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Войти</button>
+            <a href="/register" class="btn btn-ghost">Нет аккаунта? Зарегистрироваться</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

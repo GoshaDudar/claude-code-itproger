@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — BookShelf{% endblock %}
+{% block content %}
+
+<a href="/" class="back-link">&larr; Назад</a>
+
+<section class="form-card">
+    <h1>Личный кабинет</h1>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+
+    <form action="/account/email" method="post">
+        <div class="form-row">
+            <label for="new_email">Email</label>
+            <input type="email" id="new_email" name="new_email" value="{{ user.email }}" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить email</button>
+        </div>
+    </form>
+
+    <form action="/logout" method="post" style="margin-top: 24px;">
+        <button type="submit" class="btn btn-ghost">Выйти</button>
+    </form>
+</section>
+
+{% endblock %}
